@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Сонечке ❤️</title>
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Segoe UI;
+}
+
+body{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-start;
+  background:linear-gradient(135deg,#ff6a88,#ff99ac,#ffc3a0);
+  overflow-y:auto;
+  color:white;
+  padding:40px 0;
+  position:relative;
+}
+
+.stars{
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:url("https://www.transparenttextures.com/patterns/stardust.png");
+  opacity:0.5;
+  top:0;
+  left:0;
+  z-index:-1;
+}
+
+.card{
+  position:relative;
+  background:rgba(255,255,255,0.15);
+  backdrop-filter:blur(12px);
+  padding:50px;
+  border-radius:25px;
+  text-align:center;
+  width:750px;
+  max-width:90%;
+  box-shadow:0 20px 50px rgba(0,0,0,0.25);
+  animation:appear 2s ease;
+  border:1px solid rgba(255,255,255,0.3);
+}
+
+h1{
+  font-size:42px;
+  margin-bottom:10px;
+}
+
+.subtitle{
+  font-size:20px;
+  opacity:0.9;
+  margin-bottom:30px;
+}
+
+.photos{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:30px;
+  margin-bottom:25px;
+}
+
+.photos img{
+  width:160px;
+  height:160px;
+  border-radius:50%;
+  object-fit:cover;
+  border:5px solid white;
+  box-shadow:0 10px 25px rgba(0,0,0,0.3);
+  transition:0.3s;
+}
+
+.photos img:hover{
+  transform:scale(1.1) rotate(2deg);
+}
+
+.heart{
+  font-size:50px;
+  animation:pulse 1.2s infinite;
+}
+
+@keyframes pulse{
+  0%{transform:scale(1);}
+  50%{transform:scale(1.3);}
+  100%{transform:scale(1);}
+}
+
+.text{
+  font-size:18px;
+  line-height:1.6;
+  margin-top:15px;
+}
+
+button{
+  margin-top:35px;
+  padding:14px 35px;
+  font-size:18px;
+  border:none;
+  border-radius:40px;
+  background:white;
+  color:#ff4d7a;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:hover{
+  transform:scale(1.08);
+  box-shadow:0 5px 20px rgba(255,255,255,0.6);
+}
+
+button:active{
+  transform:scale(0.95);
+}
+
+.letter{
+  display:none;
+  margin-top:30px;
+  background:white;
+  color:#ff4d7a;
+  padding:25px;
+  border-radius:15px;
+  animation:letterOpen 1s ease;
+}
+
+@keyframes letterOpen{
+  from{opacity:0; transform:translateY(20px) scale(0.9);}
+  to{opacity:1; transform:translateY(0) scale(1);}
+}
+
+.video-block{
+  display:none;
+  margin-top:20px;
+  text-align:center;
+  animation:appear 1s ease;
+}
+
+.video-block video{
+  width:70%;
+  max-width:450px;
+  border-radius:15px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.3);
+  margin-top:10px;
+}
+
+.gallery{
+  margin-top:20px;
+  display:flex;
+  gap:15px;
+  justify-content:center;
+}
+
+.gallery img{
+  width:90px;
+  height:90px;
+  object-fit:cover;
+  border-radius:10px;
+  border:2px solid white;
+  transition:0.3s;
+}
+
+.gallery img:hover{
+  transform:scale(1.2);
+}
+
+.floating{
+  position:absolute;
+  animation:fall linear infinite;
+}
+
+@keyframes fall{
+  0%{transform:translateY(-10vh); opacity:1;}
+  100%{transform:translateY(110vh); opacity:0;}
+}
+
+@keyframes appear{
+  from{opacity:0; transform:translateY(30px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<div class="card">
+
+<h1>С 8 Марта, Сонечка 💗</h1>
+
+<div class="subtitle">
+Ты делаешь мою жизнь счастливее
+</div>
+
+<div class="photos">
+<img src="me.jpg">
+<div class="heart">❤️</div>
+<img src="her.jpg">
+</div>
+
+<div class="text">
+Родная, с 8 Марта! Спасибо, что ты есть.  
+Спасибо за твой смех, за твои глаза и за то, как ты делаешь этот мир лучше.
+</div>
+
+<button onclick="openLetter()">Открыть письмо 💌</button>
+
+<div class="letter" id="letter">
+
+<p>
+Я очень рад, что ты есть в моей жизни.  
+Ты самая красивая, добрая и милая девушка.  
+Пусть у тебя всегда будет хорошее настроение  
+и исполняются все мечты.  
+
+<br><br>
+Я тебя очень люблю 💖
+</p>
+
+<div id="videoButtons"></div>
+<div id="videoContainer"></div>
+
+<div class="gallery">
+<img src="her1.jpg">
+<img src="her2.jpg">
+<img src="her3.jpg">
+<img src="her4.jpg">
+</div>
+
+</div>
+
+</div>
+
+<audio id="music">
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_5c4f45e9f2.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+/* открыть письмо */
+function openLetter(){
+  document.getElementById("letter").style.display="block";
+  document.getElementById("music").play();
+}
+
+/* падающие сердечки */
+function heart(){
+  let h=document.createElement("div");
+  const items=["❤","💗","💖","✨","🌸"];
+  h.innerHTML=items[Math.floor(Math.random()*items.length)];
+  h.className="floating";
+  h.style.left=Math.random()*100+"vw";
+  h.style.fontSize=(Math.random()*20+15)+"px";
+  h.style.animationDuration=(Math.random()*3+2)+"s";
+  document.body.appendChild(h);
+  setTimeout(()=>{h.remove();},5000);
+}
+
+setInterval(heart,300);
+
+/* добавление видео динамически */
+const videos = [
+  {file:"video.mp4", title:"Моя красавица 💞"},
+  {file:"video1.mp4", title:"Миленькая емае 🎥"}
+];
+
+const videoButtonsDiv = document.getElementById("videoButtons");
+const videoContainer = document.getElementById("videoContainer");
+
+videos.forEach((v, index)=>{
+  const btn = document.createElement("button");
+  btn.textContent = v.title;
+  btn.onclick = ()=>{
+    videoContainer.innerHTML = `
+      <div class="video-block" style="display:block;">
+        <video controls>
+          <source src="${v.file}" type="video/mp4"> 
+	  <source src="${v.file}" type="video1/mp4">
+          Ваш браузер не поддерживает видео
+        </video>
+      </div>
+    `;
+    videoContainer.scrollIntoView({behavior:"smooth"});
+  };
+  videoButtonsDiv.appendChild(btn);
+});
+
+</script>
+
+</body>
+</html>
